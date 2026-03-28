@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "author": "Warehouse Automation",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-v1", "id": "esp32", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht", "top": -172.5, "left": 225, "attrs": {} },
+    { "type": "wokwi-photoresistor", "id": "ldr", "top": -150, "left": 150, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "fanLed",
+      "top": 73.2,
+      "left": -130.6,
+      "attrs": { "color": "blue", "label": "FAN" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "lightLed",
+      "top": 150,
+      "left": 224.6,
+      "attrs": { "color": "white", "label": "LIGHTS" }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": -131.2,
+      "left": -200.8,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "esp32:GND.1", "dht:GND", "black", [ "v0" ] ],
+    [ "esp32:3V3", "dht:VCC", "red", [ "v-175.52", "h-136.29" ] ],
+    [ "esp32:D4", "dht:SDA", "green", [ "v-127.52", "h-126.79" ] ],
+    [ "esp32:GND.1", "ldr:GND", "black", [ "v0" ] ],
+    [ "esp32:3V3", "ldr:VCC", "red", [ "v0" ] ],
+    [ "esp32:D34", "ldr:OUT", "yellow", [ "v0" ] ],
+    [ "esp32:D18", "fanLed:A", "blue", [ "h33.11", "v141.28", "h-240" ] ],
+    [ "esp32:GND.2", "fanLed:K", "black", [ "v0" ] ],
+    [ "esp32:D19", "lightLed:A", "white", [ "h61.91", "v150.88", "h67.2" ] ],
+    [ "esp32:GND.2", "lightLed:K", "black", [ "v0" ] ],
+    [ "ldr1:VCC", "esp32:3V3", "red", [ "h0" ] ],
+    [ "ldr1:AO", "esp32:D34", "green", [ "h0" ] ],
+    [ "fanLed:C", "esp32:GND.1", "green", [ "v0" ] ],
+    [ "lightLed:C", "esp32:GND.1", "green", [ "h-38", "v-45.28" ] ],
+    [ "ldr1:GND", "esp32:GND.1", "black", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
